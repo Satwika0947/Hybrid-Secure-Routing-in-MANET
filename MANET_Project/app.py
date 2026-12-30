@@ -17,229 +17,181 @@ st.set_page_config(
     layout="wide",
 )
 
-# ── Custom CSS — Classic Academic Network Engineering Theme ──────────────────
+# ── Custom CSS — Simple, readable academic style ──────────────────────────────
 st.markdown("""
 <style>
-    /* Global canvas & typography */
     .stApp {
-        background-color: #F7F9FC;
-        color: #1A2B3C;
+        background-color: #FAF9F6;
+        color: #222222;
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
     }
     .block-container {
-        padding-top: 2rem;
+        padding-top: 2.2rem;
         padding-bottom: 2.5rem;
-        max-width: 1220px;
+        max-width: 1140px;
     }
 
-    /* Classic hero header banner */
-    .hero-banner {
-        background: linear-gradient(135deg, #0F2942 0%, #1B436B 65%, #1E5AA8 100%);
-        border-radius: 10px;
-        padding: 1.75rem 2rem;
+    /* Plain header with single bottom rule */
+    .page-header {
+        border-bottom: 1px solid #D8D4C9;
+        padding-bottom: 1rem;
         margin-bottom: 1.5rem;
-        box-shadow: 0 4px 16px rgba(15, 41, 66, 0.14);
-        border-left: 5px solid #4DA3FF;
     }
     .main-title {
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 2.15rem;
-        font-weight: 700;
-        color: #FFFFFF;
-        margin: 0 0 0.35rem 0;
-        letter-spacing: 0.2px;
-        line-height: 1.2;
+        font-size: 1.85rem;
+        font-weight: 600;
+        color: #1F1F1D;
+        margin: 0 0 0.3rem 0;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
     }
     .sub-title {
-        font-size: 0.98rem;
-        color: #DCE8F5;
-        margin: 0 0 0.9rem 0;
+        font-size: 0.95rem;
+        color: #5A5952;
+        margin: 0;
         font-weight: 400;
-    }
-    .badge-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
-    .hero-badge {
-        display: inline-block;
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: #EAF3FC;
-        background: rgba(255, 255, 255, 0.13);
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        border-radius: 999px;
-        padding: 0.22rem 0.72rem;
-        letter-spacing: 0.3px;
     }
 
     /* Section headings */
     .section-hdr {
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 1.28rem;
-        font-weight: 700;
-        color: #0F2942;
-        margin: 1.25rem 0 0.85rem 0;
-        padding-bottom: 0.4rem;
-        border-bottom: 2px solid #D5E0EC;
+        font-size: 1.12rem;
+        font-weight: 600;
+        color: #1F1F1D;
+        margin: 1.2rem 0 0.75rem 0;
     }
 
-    /* Sidebar polish */
+    /* Sidebar */
     section[data-testid="stSidebar"] {
-        background-color: #EEF2F7;
-        border-right: 1px solid #D5E0EC;
+        background-color: #F2F0EB;
+        border-right: 1px solid #DDD8CE;
     }
     section[data-testid="stSidebar"] h2,
     section[data-testid="stSidebar"] h3 {
-        color: #0F2942 !important;
-        font-family: Georgia, "Times New Roman", serif;
+        color: #1F1F1D !important;
+        font-size: 1.05rem;
+        font-weight: 600;
     }
     section[data-testid="stSidebar"] .stMarkdown p,
     section[data-testid="stSidebar"] label {
-        color: #243B53 !important;
-        font-weight: 500;
+        color: #333330 !important;
+        font-size: 0.9rem;
     }
 
-    /* KPI metric cards */
+    /* Flat metric boxes — normal case so labels stay readable */
     div[data-testid="stMetric"] {
-        background: #FFFFFF;
-        border: 1px solid #D5E0EC;
-        border-top: 3px solid #1E5AA8;
-        border-radius: 8px;
-        padding: 0.95rem 1rem;
-        box-shadow: 0 2px 6px rgba(15, 41, 66, 0.06);
-        transition: box-shadow 0.18s ease, transform 0.18s ease;
-    }
-    div[data-testid="stMetric"]:hover {
-        box-shadow: 0 5px 14px rgba(15, 41, 66, 0.12);
-        transform: translateY(-1px);
+        background-color: #FFFFFF;
+        border: 1px solid #DCD8CE;
+        border-radius: 4px;
+        padding: 0.85rem 0.9rem;
     }
     div[data-testid="stMetric"] label {
-        color: #486581 !important;
+        color: #5A5952 !important;
         font-size: 0.82rem !important;
-        font-weight: 600 !important;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
+        font-weight: 500 !important;
+        white-space: normal !important;
+        line-height: 1.25 !important;
     }
     div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
-        color: #0F2942 !important;
-        font-size: 1.6rem !important;
-        font-weight: 700 !important;
+        color: #1F1F1D !important;
+        font-size: 1.45rem !important;
+        font-weight: 600 !important;
         font-variant-numeric: tabular-nums;
     }
 
-    /* Primary action button */
+    /* Primary button — flat solid forest green */
     div.stButton > button[kind="primary"] {
-        background: linear-gradient(135deg, #1E5AA8 0%, #0F2942 100%);
+        background-color: #2C5E4F;
         color: #FFFFFF;
-        border: none;
-        border-radius: 6px;
-        padding: 0.6rem 1rem;
-        font-weight: 600;
-        letter-spacing: 0.3px;
-        box-shadow: 0 2px 8px rgba(30, 90, 168, 0.28);
-        transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+        border: 1px solid #2C5E4F;
+        border-radius: 4px;
+        padding: 0.5rem 0.9rem;
+        font-weight: 500;
+        font-size: 0.92rem;
     }
     div.stButton > button[kind="primary"]:hover {
-        background: linear-gradient(135deg, #2468C2 0%, #15385A 100%);
-        box-shadow: 0 4px 12px rgba(15, 41, 66, 0.32);
-        transform: translateY(-1px);
+        background-color: #224A3E;
+        border-color: #224A3E;
     }
 
-    /* Classic tab bar */
+    /* Plain underline tabs */
     button[data-baseweb="tab"] {
-        color: #486581 !important;
-        font-weight: 600 !important;
-        font-size: 0.92rem !important;
-        padding: 0.55rem 0.9rem !important;
-        border-radius: 6px 6px 0 0;
-        transition: color 0.15s ease, background-color 0.15s ease;
+        color: #5A5952 !important;
+        font-weight: 500 !important;
+        font-size: 0.9rem !important;
+        padding: 0.5rem 0.8rem !important;
     }
     button[data-baseweb="tab"]:hover {
-        color: #0F2942 !important;
-        background-color: #E6EDF5;
+        color: #1F1F1D !important;
     }
     button[data-baseweb="tab"][aria-selected="true"] {
-        color: #0F2942 !important;
-        background-color: #FFFFFF;
-        border-bottom: 3px solid #1E5AA8 !important;
+        color: #2C5E4F !important;
+        font-weight: 600 !important;
+        border-bottom: 2px solid #2C5E4F !important;
     }
     div[data-baseweb="tab-highlight"] {
-        background-color: #1E5AA8 !important;
+        background-color: #2C5E4F !important;
     }
 
-    /* Tables & cards */
+    /* Clean light-bordered tables */
     div[data-testid="stTable"] table,
     .stMarkdown table {
-        background: #FFFFFF;
-        border: 1px solid #D5E0EC;
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: 0 1px 4px rgba(15, 41, 66, 0.05);
-        width: 100%;
+        background-color: #FFFFFF;
+        border: 1px solid #DCD8CE;
         border-collapse: collapse;
+        width: 100%;
     }
     div[data-testid="stTable"] th,
     .stMarkdown table th {
-        background-color: #0F2942 !important;
-        color: #FFFFFF !important;
+        background-color: #EFECE5 !important;
+        color: #222222 !important;
         font-weight: 600;
         text-align: left;
-        padding: 0.65rem 0.9rem !important;
-        font-size: 0.85rem;
-        letter-spacing: 0.3px;
+        padding: 0.55rem 0.85rem !important;
+        font-size: 0.88rem;
+        border-bottom: 1px solid #D5D0C5;
     }
     div[data-testid="stTable"] td,
     .stMarkdown table td {
-        padding: 0.55rem 0.9rem !important;
-        border-bottom: 1px solid #E6EDF5;
-        color: #1A2B3C;
-        font-size: 0.92rem;
-    }
-    .stMarkdown table tbody tr:nth-child(even) {
-        background-color: #F4F7FB;
+        padding: 0.5rem 0.85rem !important;
+        border-bottom: 1px solid #EAE7DF;
+        color: #222222;
+        font-size: 0.9rem;
     }
 
     /* File uploader */
     section[data-testid="stSidebar"] div[data-testid="stFileUploader"] > div {
-        background: #FFFFFF;
-        border: 1px dashed #9FB3C8;
-        border-radius: 8px;
+        background-color: #FFFFFF;
+        border: 1px solid #CFCAC0;
+        border-radius: 4px;
     }
 
-    /* Alert banners */
+    /* Alerts */
     div[data-testid="stAlert"] {
-        border-radius: 8px;
-        border: 1px solid #D5E0EC;
+        border-radius: 4px;
     }
 
-    /* Subtle classic footer */
+    /* Footer */
     .app-footer {
-        text-align: center;
-        color: #627D98;
-        font-size: 0.84rem;
-        padding-top: 0.6rem;
-        border-top: 1px solid #D5E0EC;
-        margin-top: 1.5rem;
+        color: #6E6D66;
+        font-size: 0.82rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #D8D4C9;
+        margin-top: 2rem;
     }
 </style>
 """, unsafe_allow_html=True)
 
 # ── Header ────────────────────────────────────────────────────────────────────
 st.markdown("""
-<div class="hero-banner">
-    <p class="main-title">📡 Hybrid Secure Routing in MANET</p>
-    <p class="sub-title">Adaptive Wireless Network Simulation &amp; Performance Evaluation Framework</p>
-    <div class="badge-row">
-        <span class="hero-badge">Cluster-Based + Direct Routing</span>
-        <span class="hero-badge">GSO Optimisation</span>
-        <span class="hero-badge">Malicious Node Detection</span>
-    </div>
+<div class="page-header">
+    <p class="main-title">Hybrid Secure Routing in MANET</p>
+    <p class="sub-title">Cluster-based and direct routing with GSO path optimization and malicious node detection</p>
 </div>
 """, unsafe_allow_html=True)
 
 # ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
-    st.header("⚙️ Simulation Settings")
+    st.header("Simulation Settings")
 
     num_nodes   = st.slider("Number of Nodes",       10,  100,  30)
     comm_range  = st.slider("Communication Range",   50,  300, 120)
@@ -247,11 +199,11 @@ with st.sidebar:
     mal_ratio   = st.slider("Malicious Node Ratio %", 5,   30,  10) / 100.0
 
     st.divider()
-    st.subheader("📂 Load from CSV (optional)")
+    st.subheader("Load from CSV (optional)")
     csv_file = st.file_uploader("Upload nodes CSV", type=["csv"])
 
     st.divider()
-    run_btn = st.button("🚀 Run Simulation", width="stretch", type="primary")
+    run_btn = st.button("Run Simulation", width="stretch", type="primary")
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if run_btn:
@@ -273,26 +225,26 @@ if run_btn:
         results = run_simulation(nodes, comm_range, steps=sim_steps)
         summary = summarise(results)
 
-    st.success("✅ Simulation complete!")
+    st.success("Simulation complete.")
 
     # ── KPI cards ─────────────────────────────────────────────────────────────
-    st.markdown('<p class="section-hdr">📊 Key Performance Indicators</p>', unsafe_allow_html=True)
+    st.markdown('<p class="section-hdr">Key Performance Indicators</p>', unsafe_allow_html=True)
     c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("📦 Delivered",        summary["total_delivered"])
-    c2.metric("❌ Dropped",           summary["total_dropped"])
-    c3.metric("📈 PDR",               f"{summary['pdr']:.2%}")
-    c4.metric("⏱ Avg Delay (ms)",    summary["avg_delay_ms"])
-    c5.metric("⚠️ Malicious Nodes",  summary["malicious_detected"])
+    c1.metric("Delivered",        summary["total_delivered"])
+    c2.metric("Dropped",          summary["total_dropped"])
+    c3.metric("PDR",              f"{summary['pdr']:.2%}")
+    c4.metric("Avg Delay (ms)",   summary["avg_delay_ms"])
+    c5.metric("Malicious Nodes",  summary["malicious_detected"])
 
     st.divider()
 
     # ── Tabs ──────────────────────────────────────────────────────────────────
     tab1, tab2, tab3, tab4, tab5 = st.tabs([
-        "🗺️ Network Map",
-        "📊 Performance",
-        "⏱ Delay Analysis",
-        "⚡ Energy",
-        "🔐 Security",
+        "Network Map",
+        "Performance",
+        "Delay Analysis",
+        "Energy",
+        "Security",
     ])
 
     steps_axis = list(range(1, sim_steps + 1))
@@ -396,7 +348,7 @@ if run_btn:
         col_b.metric("Malicious Nodes",  len(mal_nodes))
 
         if mal_nodes:
-            st.warning(f"⚠️ {len(mal_nodes)} malicious node(s) detected and excluded from routing.")
+            st.warning(f"{len(mal_nodes)} malicious node(s) detected and excluded from routing.")
             mal_df = pd.DataFrame([{
                 "ID"    : n.id,
                 "X"     : round(n.x, 1),
@@ -405,7 +357,7 @@ if run_btn:
             } for n in mal_nodes])
             st.dataframe(mal_df, width="stretch")
         else:
-            st.success("✅ No malicious nodes detected. Network is fully secure.")
+            st.success("No malicious nodes detected. Network is fully secure.")
 
         # Pie chart
         fig3, ax3 = plt.subplots(figsize=(4, 4))
@@ -422,7 +374,7 @@ if run_btn:
 
     # ── Summary table ─────────────────────────────────────────────────────────
     st.divider()
-    st.subheader("📋 Full Summary")
+    st.subheader("Full Summary")
     summary_df = pd.DataFrame([{
         "Metric"  : k.replace("_", " ").title(),
         "Value"   : str(v),
@@ -431,7 +383,7 @@ if run_btn:
 
 else:
     # Landing state
-    st.info("👈 Configure the simulation in the sidebar and click **Run Simulation** to start.")
+    st.info("Configure the simulation in the sidebar and click **Run Simulation** to start.")
     st.markdown("""
     ### How it works
     | Module | Role |
