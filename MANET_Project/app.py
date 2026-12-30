@@ -31,23 +31,26 @@ st.markdown("""
         max-width: 1140px;
     }
 
-    /* Plain header with single bottom rule */
+    /* Highlighted, clean project title header */
     .page-header {
-        border-bottom: 1px solid #D8D4C9;
-        padding-bottom: 1rem;
+        background-color: #FFFFFF;
+        border: 1px solid #E0DCD2;
+        border-left: 5px solid #2C5E4F;
+        border-radius: 4px;
+        padding: 1.1rem 1.35rem;
         margin-bottom: 1.5rem;
     }
     .main-title {
-        font-size: 1.85rem;
-        font-weight: 600;
-        color: #1F1F1D;
+        font-size: 2.05rem;
+        font-weight: 700;
+        color: #1D3B32;
         margin: 0 0 0.3rem 0;
-        line-height: 1.25;
-        letter-spacing: -0.01em;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
     }
     .sub-title {
-        font-size: 0.95rem;
-        color: #5A5952;
+        font-size: 0.96rem;
+        color: #55544D;
         margin: 0;
         font-weight: 400;
     }
