@@ -46,7 +46,7 @@ with st.sidebar:
     csv_file = st.file_uploader("Upload nodes CSV", type=["csv"])
 
     st.divider()
-    run_btn = st.button("🚀 Run Simulation", use_container_width=True, type="primary")
+    run_btn = st.button("🚀 Run Simulation", width="stretch", type="primary")
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if run_btn:
@@ -198,7 +198,7 @@ if run_btn:
                 "Y"     : round(n.y, 1),
                 "Energy": round(n.energy, 1),
             } for n in mal_nodes])
-            st.dataframe(mal_df, use_container_width=True)
+            st.dataframe(mal_df, width="stretch")
         else:
             st.success("✅ No malicious nodes detected. Network is fully secure.")
 
@@ -220,7 +220,7 @@ if run_btn:
     st.subheader("📋 Full Summary")
     summary_df = pd.DataFrame([{
         "Metric"  : k.replace("_", " ").title(),
-        "Value"   : v,
+        "Value"   : str(v),
     } for k, v in summary.items()])
     st.table(summary_df)
 

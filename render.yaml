@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: hybrid-secure-routing-manet
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run MANET_Project/app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
+    autoDeploy: true
