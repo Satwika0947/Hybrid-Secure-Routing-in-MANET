@@ -33,34 +33,44 @@ st.markdown("""
 
     /* Highlighted, clean project title header */
     .page-header {
-        background-color: #FFFFFF;
-        border: 1px solid #E0DCD2;
-        border-left: 5px solid #2C5E4F;
-        border-radius: 4px;
-        padding: 1.1rem 1.35rem;
+        background-color: #F1F6F3;
+        border: 1px solid #C8D7D0;
+        border-left: 6px solid #2C5E4F;
+        border-radius: 6px;
+        padding: 1.35rem 1.65rem;
         margin-bottom: 1.5rem;
     }
-    .main-title {
-        font-size: 2.05rem;
-        font-weight: 700;
-        color: #1D3B32;
-        margin: 0 0 0.3rem 0;
-        line-height: 1.2;
-        letter-spacing: -0.015em;
+    div[data-testid="stMarkdownContainer"] .page-header h1.main-title,
+    .page-header h1.main-title {
+        font-size: 2.3rem !important;
+        font-weight: 700 !important;
+        color: #1A3D32 !important;
+        margin: 0 0 0.45rem 0 !important;
+        padding: 0 !important;
+        line-height: 1.2 !important;
+        letter-spacing: -0.02em !important;
     }
-    .sub-title {
-        font-size: 0.96rem;
-        color: #55544D;
-        margin: 0;
-        font-weight: 400;
+    .page-header h1 a,
+    .page-header [data-testid="stHeaderActionElements"] {
+        display: none !important;
+    }
+    div[data-testid="stMarkdownContainer"] .page-header p.sub-title,
+    .page-header p.sub-title {
+        font-size: 1.02rem !important;
+        color: #42544C !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-weight: 400 !important;
+        line-height: 1.4 !important;
     }
 
     /* Section headings */
+    div[data-testid="stMarkdownContainer"] p.section-hdr,
     .section-hdr {
-        font-size: 1.12rem;
-        font-weight: 600;
-        color: #1F1F1D;
-        margin: 1.2rem 0 0.75rem 0;
+        font-size: 1.25rem !important;
+        font-weight: 600 !important;
+        color: #1F1F1D !important;
+        margin: 1.2rem 0 0.75rem 0 !important;
     }
 
     /* Sidebar */
@@ -187,7 +197,7 @@ st.markdown("""
 # ── Header ────────────────────────────────────────────────────────────────────
 st.markdown("""
 <div class="page-header">
-    <p class="main-title">Hybrid Secure Routing in MANET</p>
+    <h1 class="main-title">Hybrid Secure Routing in MANET</h1>
     <p class="sub-title">Cluster-based and direct routing with GSO path optimization and malicious node detection</p>
 </div>
 """, unsafe_allow_html=True)
