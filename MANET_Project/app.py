@@ -17,20 +17,225 @@ st.set_page_config(
     layout="wide",
 )
 
-# ── Custom CSS for a cleaner look ─────────────────────────────────────────────
+# ── Custom CSS — Classic Academic Network Engineering Theme ──────────────────
 st.markdown("""
 <style>
-    .main-title  { font-size:2.2rem; font-weight:700; color:#1a73e8; }
-    .sub-title   { font-size:1rem;   color:#555; margin-bottom:1.5rem; }
-    .metric-card { background:#f0f4ff; border-radius:10px; padding:12px; text-align:center; }
-    .section-hdr { font-size:1.2rem; font-weight:600; color:#333; margin-top:1.5rem; }
+    /* Global canvas & typography */
+    .stApp {
+        background-color: #F7F9FC;
+        color: #1A2B3C;
+    }
+    .block-container {
+        padding-top: 2rem;
+        padding-bottom: 2.5rem;
+        max-width: 1220px;
+    }
+
+    /* Classic hero header banner */
+    .hero-banner {
+        background: linear-gradient(135deg, #0F2942 0%, #1B436B 65%, #1E5AA8 100%);
+        border-radius: 10px;
+        padding: 1.75rem 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 16px rgba(15, 41, 66, 0.14);
+        border-left: 5px solid #4DA3FF;
+    }
+    .main-title {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2.15rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin: 0 0 0.35rem 0;
+        letter-spacing: 0.2px;
+        line-height: 1.2;
+    }
+    .sub-title {
+        font-size: 0.98rem;
+        color: #DCE8F5;
+        margin: 0 0 0.9rem 0;
+        font-weight: 400;
+    }
+    .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .hero-badge {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #EAF3FC;
+        background: rgba(255, 255, 255, 0.13);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 999px;
+        padding: 0.22rem 0.72rem;
+        letter-spacing: 0.3px;
+    }
+
+    /* Section headings */
+    .section-hdr {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.28rem;
+        font-weight: 700;
+        color: #0F2942;
+        margin: 1.25rem 0 0.85rem 0;
+        padding-bottom: 0.4rem;
+        border-bottom: 2px solid #D5E0EC;
+    }
+
+    /* Sidebar polish */
+    section[data-testid="stSidebar"] {
+        background-color: #EEF2F7;
+        border-right: 1px solid #D5E0EC;
+    }
+    section[data-testid="stSidebar"] h2,
+    section[data-testid="stSidebar"] h3 {
+        color: #0F2942 !important;
+        font-family: Georgia, "Times New Roman", serif;
+    }
+    section[data-testid="stSidebar"] .stMarkdown p,
+    section[data-testid="stSidebar"] label {
+        color: #243B53 !important;
+        font-weight: 500;
+    }
+
+    /* KPI metric cards */
+    div[data-testid="stMetric"] {
+        background: #FFFFFF;
+        border: 1px solid #D5E0EC;
+        border-top: 3px solid #1E5AA8;
+        border-radius: 8px;
+        padding: 0.95rem 1rem;
+        box-shadow: 0 2px 6px rgba(15, 41, 66, 0.06);
+        transition: box-shadow 0.18s ease, transform 0.18s ease;
+    }
+    div[data-testid="stMetric"]:hover {
+        box-shadow: 0 5px 14px rgba(15, 41, 66, 0.12);
+        transform: translateY(-1px);
+    }
+    div[data-testid="stMetric"] label {
+        color: #486581 !important;
+        font-size: 0.82rem !important;
+        font-weight: 600 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+    div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
+        color: #0F2942 !important;
+        font-size: 1.6rem !important;
+        font-weight: 700 !important;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Primary action button */
+    div.stButton > button[kind="primary"] {
+        background: linear-gradient(135deg, #1E5AA8 0%, #0F2942 100%);
+        color: #FFFFFF;
+        border: none;
+        border-radius: 6px;
+        padding: 0.6rem 1rem;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        box-shadow: 0 2px 8px rgba(30, 90, 168, 0.28);
+        transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+    div.stButton > button[kind="primary"]:hover {
+        background: linear-gradient(135deg, #2468C2 0%, #15385A 100%);
+        box-shadow: 0 4px 12px rgba(15, 41, 66, 0.32);
+        transform: translateY(-1px);
+    }
+
+    /* Classic tab bar */
+    button[data-baseweb="tab"] {
+        color: #486581 !important;
+        font-weight: 600 !important;
+        font-size: 0.92rem !important;
+        padding: 0.55rem 0.9rem !important;
+        border-radius: 6px 6px 0 0;
+        transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    button[data-baseweb="tab"]:hover {
+        color: #0F2942 !important;
+        background-color: #E6EDF5;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        color: #0F2942 !important;
+        background-color: #FFFFFF;
+        border-bottom: 3px solid #1E5AA8 !important;
+    }
+    div[data-baseweb="tab-highlight"] {
+        background-color: #1E5AA8 !important;
+    }
+
+    /* Tables & cards */
+    div[data-testid="stTable"] table,
+    .stMarkdown table {
+        background: #FFFFFF;
+        border: 1px solid #D5E0EC;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 1px 4px rgba(15, 41, 66, 0.05);
+        width: 100%;
+        border-collapse: collapse;
+    }
+    div[data-testid="stTable"] th,
+    .stMarkdown table th {
+        background-color: #0F2942 !important;
+        color: #FFFFFF !important;
+        font-weight: 600;
+        text-align: left;
+        padding: 0.65rem 0.9rem !important;
+        font-size: 0.85rem;
+        letter-spacing: 0.3px;
+    }
+    div[data-testid="stTable"] td,
+    .stMarkdown table td {
+        padding: 0.55rem 0.9rem !important;
+        border-bottom: 1px solid #E6EDF5;
+        color: #1A2B3C;
+        font-size: 0.92rem;
+    }
+    .stMarkdown table tbody tr:nth-child(even) {
+        background-color: #F4F7FB;
+    }
+
+    /* File uploader */
+    section[data-testid="stSidebar"] div[data-testid="stFileUploader"] > div {
+        background: #FFFFFF;
+        border: 1px dashed #9FB3C8;
+        border-radius: 8px;
+    }
+
+    /* Alert banners */
+    div[data-testid="stAlert"] {
+        border-radius: 8px;
+        border: 1px solid #D5E0EC;
+    }
+
+    /* Subtle classic footer */
+    .app-footer {
+        text-align: center;
+        color: #627D98;
+        font-size: 0.84rem;
+        padding-top: 0.6rem;
+        border-top: 1px solid #D5E0EC;
+        margin-top: 1.5rem;
+    }
 </style>
 """, unsafe_allow_html=True)
 
 # ── Header ────────────────────────────────────────────────────────────────────
-st.markdown('<p class="main-title">📡 Hybrid Secure Routing in MANET</p>', unsafe_allow_html=True)
-st.markdown('<p class="sub-title">Cluster-based + Direct Routing · GSO Optimisation · Malicious Node Detection</p>', unsafe_allow_html=True)
-st.divider()
+st.markdown("""
+<div class="hero-banner">
+    <p class="main-title">📡 Hybrid Secure Routing in MANET</p>
+    <p class="sub-title">Adaptive Wireless Network Simulation &amp; Performance Evaluation Framework</p>
+    <div class="badge-row">
+        <span class="hero-badge">Cluster-Based + Direct Routing</span>
+        <span class="hero-badge">GSO Optimisation</span>
+        <span class="hero-badge">Malicious Node Detection</span>
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 # ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
@@ -241,5 +446,7 @@ else:
     """)
 
 # ── Footer ────────────────────────────────────────────────────────────────────
-st.divider()
-st.caption("Hybrid Secure Routing in MANET · Academic Project · Built with Streamlit")
+st.markdown(
+    '<div class="app-footer">Hybrid Secure Routing in MANET &middot; Academic Project &middot; Built with Streamlit</div>',
+    unsafe_allow_html=True,
+)
