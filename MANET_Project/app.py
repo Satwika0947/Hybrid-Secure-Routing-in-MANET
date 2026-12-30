@@ -26,7 +26,7 @@ st.markdown("""
         font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
     }
     .block-container {
-        padding-top: 2.2rem;
+        padding-top: 4.5rem;
         padding-bottom: 2.5rem;
         max-width: 1140px;
     }
